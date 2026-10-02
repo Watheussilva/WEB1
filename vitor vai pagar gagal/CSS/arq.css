@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding e borda entram na largura */
+  }
+   
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;   /* fundo claro/neutro */
+    min-height: 100vh;
+   
+    /* FLEXBOX nº 1: centraliza o dashboard na tela */
+    display: flex;
+    justify-content: center;     /* centraliza na horizontal */
+    align-items: center;         /* centraliza na vertical */
+    padding: 20px;
+  }
+   
+  /* =
+     2. DASHBOARD (caixa escura principal)
+     ===================================================== */
+  .dashboard {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 60px;
+    background-color: #1a1a1a;
+    border-radius: 24px;
+    overflow: hidden;            /* corta cantos do header/footer */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+   
+    /* FLEXBOX nº 2: empilha header, main e footer em coluna */
+    display: flex;
+    flex-direction: column;
+  }
+   
+  /* =====================================================
+     3. CABEÇALHO E RODAPÉ
+     ===================================================== */
+  .header,
+  .footer {
+    background-color: #2c4a68;   /* azul-escuro */
+    color: #ffffff;
+    padding: 14px 20px;
+   
+    /* FLEXBOX nº 3: centraliza o texto dentro da barra */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+   
+  .header-title {
+    font-size: 22px;
+  }
+   
+  .footer-text {
+    font-size: 10px;
+  }
+   
+  /* =====================================================
+     4. ÁREA CENTRAL
+     ===================================================== */
+  .main {
+    flex: 1;                     /* ocupa todo o espaço entre header e footer */
+   
+    /* FLEXBOX nº 4: centraliza os cards na área */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+  }
+   
+  /* =====================================================
+     5. CONTAINER DOS CARDS (o mais importante!)
+     ===================================================== */
+  .cards-container {
+    display: flex;               /* ativa o Flexbox */
+    flex-wrap: wrap;             /* permite quebrar em novas linhas */
+    justify-content: center;     /* centraliza cada linha (a de 3 cards fica no meio) */
+    align-items: stretch;        /* cards da mesma linha com a mesma altura */
+    gap: 16px;                   /* espaço igual entre os cards */
+    width: 100%;
+    max-width: 1064px;           /* cabe exatamente 5 cards + 4 espaços */
+  }
+   
+  /* =====================================================
+     6. CARDS
+     ===================================================== */
+  .card {
+    /* flex: não cresce | pode encolher | largura base 200px */
+    flex: 0 1 200px;
+   
+    color: #ffffff;
+    text-decoration: none;       /* tira o sublinhado do link */
+    border-radius: 8px;
+    padding: 24px 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+   
+    /* FLEXBOX nº 5: organiza ícone, título e texto em coluna */
+    display: flex;
+    flex-direction: column;
+    align-items: center;         /* centraliza cada item na horizontal */
+    text-align: center;
+    gap: 10px;
+  }
+   
+  /* Efeito hover: sobe um pouco e aumenta a sombra */
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  }
+   
+  .card-icon {
+    font-size: 24px;
+  }
+   
+  .card-title {
+    font-size: 20px;
+    font-weight: normal;
+  }
+   
+  .card-description {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+   
+  /* =====================================================
+     7. CORES DE CADA CARD
+     ===================================================== */
+  .card-manutencao     { background-color: #e74c3c; } /* vermelho */
+  .card-frota          { background-color: #3498db; } /* azul */
+  .card-relatorios     { background-color: #27ae60; } /* verde */
+  .card-usuarios       { background-color: #f39c12; } /* laranja */
+  .card-abastecimento  { background-color: #9b59b6; } /* roxo */
+  .card-financas       { background-color: #e67e22; } /* laranja escuro */
+  .card-configuracoes  { background-color: #16a085; } /* verde-azulado */
+  .card-ajuda          { background-color: #2c3e50; } /* azul-acinzentado */
+   
+  /* =====================================================
+     8. RESPONSIVIDADE
+     O flex-wrap já quebra os cards sozinho. Aqui só
+     ajustamos o tamanho quando a tela fica bem pequena.
+     ===================================================== */
+  @media (max-width: 480px) {
+    .card {
+      flex-basis: 100%;          /* um card por linha no celular */
+    }
+   
+    .main {
+      padding: 24px 12px;
+    }
+  }
+  
