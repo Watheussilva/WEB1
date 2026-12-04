@@ -1,0 +1,88 @@
+
+/* FUNDO DA PÁGINA */
+body {
+    background-color: #eeeeee;
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+/* TÍTULO */
+h1 {
+    color: #1e3a5f;
+    text-align: center;
+    font-size: 30px;
+}
+
+/* FORMULÁRIO */
+form {
+    background-color: white;
+    width: 90%;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* CAMPOS DE TEXTO */
+input[type="text"] {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+/* BOTÃO SALVAR */
+input[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* BOTÃO NOVO */
+input[type="reset"] {
+    background-color: #64748b;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    background-color: white;
+    margin-top: 25px;
+    border-collapse: collapse;
+}
+
+/* CABEÇALHO */
+th {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 15px;
+}
+
+/* CONTEÚDO */
+td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #dddddd;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a[href*="upd"] {
+    color: green;
+}
+
+a[href*="del"] {
+    color: red;
+}

@@ -7,11 +7,11 @@
     <html>
         <head>
             <meta charset="UTF-8">
-            <title>Agenda de contatos</title>
+            <title>Agenda de alunos</title>
         </head>
         <body>
             <form action="?act=save" method="POST" name="form1" >
-                <h1>Agenda de contatos</h1>
+                <h1>Agenda de alunos</h1>
                 <hr>
                 <input type="hidden" name="id" <?php
                  
@@ -28,21 +28,39 @@
                    echo "value=\"{$nome}\"";
                }
                ?> />
-               E-mail:
-               <input type="text" name="email" <?php
+               materia:
+               <input type="text" name="materia" <?php
  
                // Preenche o email no campo email com um valor "value"
-               if (isset($email) && $email != null || $email != "") {
-                   echo "value=\"{$email}\"";
+               if (isset($materia) && $materia != null || $materia != "") {
+                   echo "value=\"{$materia}\"";
                }
                ?> />
-               Celular:
-               <input type="text" name="celular" <?php
+               nota1:
+               <input type="text" name="nota1" <?php
  
                // Preenche o celular no campo celular com um valor "value"
-               if (isset($celular) && $celular != null || $celular != "") {
-                   echo "value=\"{$celular}\"";
+               if (isset($nota1) && $nota1 != null || $nota1 != "") {
+                   echo "value=\"{$nota1}\"";
                }
+
+               {
+               ?> />
+               nota2:
+               <input type="text" name="nota2" <?php
+ 
+               // Preenche o celular no campo celular com um valor "value"
+               if (isset($nota2) && $nota2 != null || $nota2 != "") 
+                   echo "value=\"{$nota2}\"";}
+                {
+                   ?> />
+                   nota3:
+                   <input type="text" name="nota3" <?php
+     
+                   // Preenche o celular no campo celular com um valor "value"
+                   if (isset($nota3) && $nota3 != null || $nota3 != "") 
+                       echo "value=\"{$nota3}\""; }
+
                ?> />
                <input type="submit" value="salvar" />
                <input type="reset" value="Novo" />
@@ -51,20 +69,22 @@
             <table border="1" width="100%">
                 <tr>
                     <th>Nome</th>
-                    <th>E-mail</th>
-                    <th>Celular</th>
-                    <th>Ações</th>
+                    <th>materia</th>
+                    <th>nota1</th>
+                    <th>nota2</th>
+                    <th>nota3</th>
+
                 </tr>
                 <?php
                     require(conexao.php);
                 // Bloco que realiza o papel do Read - recupera os dados e apresenta na tela
                 try {
-                    $stmt = $conexao->prepare("SELECT * FROM contatos");
+                    $stmt = $conexao->prepare("SELECT * FROM alunos");
                     if ($stmt->execute()) {
                         while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
                             echo "<tr>";
-                            echo "<td>".$rs->nome."</td><td>".$rs->email."</td><td>".$rs->celular
-                                       ."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
+                            echo "<td>".$rs->nome."</td><td>".$rs->materia."</td><td>".$rs->nota1
+                                       ."</td><td>".$rs->nota2."</td><td>".$rs->nota3."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
                                        ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
                                        ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
                             echo "</tr>";

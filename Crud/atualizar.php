@@ -10,14 +10,21 @@ require(conexao.php);
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id = (isset($_POST["id"]) && $_POST["id"] != null) ? $_POST["id"] : "";
     $nome = (isset($_POST["nome"]) && $_POST["nome"] != null) ? $_POST["nome"] : "";
-    $email = (isset($_POST["email"]) && $_POST["email"] != null) ? $_POST["email"] : "";
-    $celular = (isset($_POST["celular"]) && $_POST["celular"] != null) ? $_POST["celular"] : NULL;
+    $materia = (isset($_POST["materia"]) && $_POST["materia"] != null) ? $_POST["materia"] : "";
+    $nota1 = (isset($_POST["nota1"]) && $_POST["nota1"] != null) ? $_POST["nota1"] : 
+    $nota2 = (isset($_POST["nota2"]) && $_POST["nota2"] != null) ? $_POST["nota2"] :
+    $nota3 = (isset($_POST["nota3"]) && $_POST["nota3"] != null) ? $_POST["nota3"] : NULL;
+
+
 } else if (!isset($id)) {
     // Se não se não foi setado nenhum valor para variável $id
     $id = (isset($_GET["id"]) && $_GET["id"] != null) ? $_GET["id"] : "";
     $nome = NULL;
-    $email = NULL;
-    $celular = NULL;
+    $materia = NULL;
+    $nota1 = NULL;
+    $nota2 = NULL;
+    $nota3 = NULL;
+
 }
  
 // Cria a conexão com o banco de dados
@@ -33,22 +40,28 @@ try {
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
     try {
         if ($id != "") {
-            $stmt = $conexao->prepare("UPDATE contatos SET nome=?, email=?, celular=? WHERE id = ?");
+            $stmt = $conexao->prepare("UPDATE alunos SET nome=?, materia=?, nota1=? nota2=? nota3=? WHERE id = ?");
             $stmt->bindParam(4, $id);
         } else {
-            $stmt = $conexao->prepare("INSERT INTO contatos (nome, email, celular) VALUES (?, ?, ?)");
+            $stmt = $conexao->prepare("INSERT INTO alunos (nome, materia, nota1, nota2, nota3) VALUES (?, ?, ?)");
         }
         $stmt->bindParam(1, $nome);
-        $stmt->bindParam(2, $email);
-        $stmt->bindParam(3, $celular);
+        $stmt->bindParam(2, $materia);
+        $stmt->bindParam(3, $nota1);
+        $stmt->bindParam(3, $nota2);
+        $stmt->bindParam(3, $nota3);
+
  
         if ($stmt->execute()) {
             if ($stmt->rowCount() > 0) {
                 echo "Dados cadastrados com sucesso!";
                 $id = null;
                 $nome = null;
-                $email = null;
-                $celular = null;
+                $materia = null;
+                $nota1 = null;
+                $nota2 = null;
+                $nota3 = null;
+
             } else {
                 echo "Erro ao tentar efetivar cadastro";
             }
@@ -63,14 +76,17 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
 // Bloco if que recupera as informações no formulário, etapa utilizada pelo Update
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
     try {
-        $stmt = $conexao->prepare("SELECT * FROM contatos WHERE id = ?");
+        $stmt = $conexao->prepare("SELECT * FROM alunos WHERE id = ?");
         $stmt->bindParam(1, $id, PDO::PARAM_INT);
         if ($stmt->execute()) {
             $rs = $stmt->fetch(PDO::FETCH_OBJ);
             $id = $rs->id;
             $nome = $rs->nome;
-            $email = $rs->email;
-            $celular = $rs->celular;
+            $materia = $rs->materia;
+            $nota1 = $rs->nota1;
+            $nota2 = $rs->nota2;
+            $nota3 = $rs->nota3;
+
         } else {
             throw new PDOException("Erro: Não foi possível executar a declaração sql");
         }
@@ -82,7 +98,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
 // Bloco if utilizado pela etapa Delete
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
     try {
-        $stmt = $conexao->prepare("DELETE FROM contatos WHERE id = ?");
+        $stmt = $conexao->prepare("DELETE FROM alunos WHERE id = ?");
         $stmt->bindParam(1, $id, PDO::PARAM_INT);
         if ($stmt->execute()) {
             echo "Registo foi excluído com êxito";
@@ -99,11 +115,11 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
     <html>
         <head>
             <meta charset="UTF-8">
-            <title>Agenda de contatos</title>
+            <title>Agenda de alunos</title>
         </head>
         <body>
             <form action="?act=save" method="POST" name="form1" >
-                <h1>Agenda de contatos</h1>
+                <h1>Agenda de alunos</h1>
                 <hr>
                 <input type="hidden" name="id" <?php
                  
@@ -120,21 +136,39 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$nome}\"";
                }
                ?> />
-               E-mail:
-               <input type="text" name="email" <?php
+               materia:
+               <input type="text" name="materia" <?php
  
                // Preenche o email no campo email com um valor "value"
-               if (isset($email) && $email != null || $email != "") {
-                   echo "value=\"{$email}\"";
+               if (isset($materia) && $materia != null || $materia != "") {
+                   echo "value=\"{$materia}\"";
                }
                ?> />
-               Celular:
-               <input type="text" name="celular" <?php
+               nota1:
+               <input type="text" name="nota1" <?php
  
                // Preenche o celular no campo celular com um valor "value"
-               if (isset($celular) && $celular != null || $celular != "") {
-                   echo "value=\"{$celular}\"";
+               if (isset($nota1) && $nota1 != null || $nota1 != "") {
+                   echo "value=\"{$nota1}\"";
                }
+               ?> />
+               nota2:
+               <input type="text" name="nota2" <?php
+ 
+               // Preenche o celular no campo celular com um valor "value"
+               if (isset($nota2) && $nota2 != null || $nota2 != "") {
+                   echo "value=\"{$nota2}\"";
+               }
+
+               ?> />
+               nota3:
+               <input type="text" name="nota3" <?php
+ 
+               // Preenche o celular no campo celular com um valor "value"
+               if (isset($nota3) && $nota3 != null || $nota3 != "") {
+                   echo "value=\"{$nota3}\"";
+               }
+
                ?> />
                <input type="submit" value="salvar" />
                <input type="reset" value="Novo" />
@@ -143,20 +177,22 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
             <table border="1" width="100%">
                 <tr>
                     <th>Nome</th>
-                    <th>E-mail</th>
-                    <th>Celular</th>
-                    <th>Ações</th>
+                    <th>materia</th>
+                    <th>nota1</th>
+                    <th>nota2</th>
+                    <th>nota3</th>
+
                 </tr>
                 <?php
  
                 // Bloco que realiza o papel do Read - recupera os dados e apresenta na tela
                 try {
-                    $stmt = $conexao->prepare("SELECT * FROM contatos");
+                    $stmt = $conexao->prepare("SELECT * FROM alunos");
                     if ($stmt->execute()) {
                         while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
                             echo "<tr>";
-                            echo "<td>".$rs->nome."</td><td>".$rs->email."</td><td>".$rs->celular
-                                       ."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
+                            echo "<td>".$rs->nome."</td><td>".$rs->materia."</td><td>".$rs->nota1
+                                       ."</td><td>".$rs->nota2."</td><td>".$rs->nota3."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
                                        ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
                                        ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
                             echo "</tr>";

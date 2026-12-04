@@ -39,16 +39,16 @@ try {
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
     try {
         if ($id != "") {
-            $stmt = $conexao->prepare("UPDATE contatos SET nome=?, materia=?, nota1=?, nota2=?, nota3=? WHERE id = ?");
-            $stmt->bindParam(4, $id);
+            $stmt = $conexao->prepare("UPDATE alunos SET nome=?, materia=?, nota1=?, nota2=?, nota3=? WHERE id = ?");
+            $stmt->bindParam(5, $id);
         } else {
-            $stmt = $conexao->prepare("INSERT INTO contatos (nome, materia, nota1, nota2, nota3) VALUES (?, ?, ?, ?, ?)");
+            $stmt = $conexao->prepare("INSERT INTO alunos (nome, materia, nota1, nota2, nota3) VALUES (?, ?, ?, ?, ?)");
         }
         $stmt->bindParam(1, $nome);
         $stmt->bindParam(2, $materia);
         $stmt->bindParam(3, $nota1);
-        $stmt->bindParam(3, $nota2);
-        $stmt->bindParam(3, $nota3);
+        $stmt->bindParam(4, $nota2);
+        $stmt->bindParam(5, $nota3);
 
  
         if ($stmt->execute()) {
@@ -75,7 +75,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
 // Bloco if que recupera as informações no formulário, etapa utilizada pelo Update
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
     try {
-        $stmt = $conexao->prepare("SELECT * FROM contatos WHERE id = ?");
+        $stmt = $conexao->prepare("SELECT * FROM alunos WHERE id = ?");
         $stmt->bindParam(1, $id, PDO::PARAM_INT);
         if ($stmt->execute()) {
             $rs = $stmt->fetch(PDO::FETCH_OBJ);
@@ -114,8 +114,9 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
 <!DOCTYPE html>
     <html>
         <head>
+        <link rel="stylesheet" href="style.css">
             <meta charset="UTF-8">
-            <title>Agenda de contatos</title>
+            <title>Lista de alunos</title>
         </head>
         <body>
             <center>
@@ -140,8 +141,8 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$nome}\"";
                }
                ?> />
-               E-mail:
-               <input type="text" name="email" <?php
+               materia:
+               <input type="text" name="materia" <?php
  
                // Preenche o email no campo email com um valor "value"
                if (isset($materia) && $materia != null || $materia != "") {
@@ -149,7 +150,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                }
                ?> />
                nota1:
-               <input type="text" name="celular" <?php
+               <input type="text" name="nota1" <?php
  
                // Preenche o celular no campo celular com um valor "value"
                if (isset($nota1) && $nota1 != null || $nota1 != "") {
@@ -157,8 +158,8 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                }
 
             ?> />
-            nota1:
-            <input type="text" name="celular" <?php
+            nota2:
+            <input type="text" name="nota2" <?php
 
             // Preenche o celular no campo celular com um valor "value"
             if (isset($nota2) && $nota2 != null || $nota2 != "") {
@@ -166,8 +167,8 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
             }
             
             ?> />
-            nota1:
-            <input type="text" name="celular" <?php
+            nota3:
+            <input type="text" name="nota3" <?php
 
             // Preenche o celular no campo celular com um valor "value"
             if (isset($nota3) && $nota3 != null || $nota3 != "") 
@@ -191,12 +192,12 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
  
                 // Bloco que realiza o papel do Read - recupera os dados e apresenta na tela
                 try {
-                    $stmt = $conexao->prepare("SELECT * FROM contatos");
+                    $stmt = $conexao->prepare("SELECT * FROM alunos");
                     if ($stmt->execute()) {
                         while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
                             echo "<tr>";
-                            echo "<td>".$rs->nome."</td><td>".$rs->email."</td><td>".$rs->celular
-                                       ."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
+                            echo "<td>".$rs->nome."</td><td>".$rs->materia."</td><td>".$rs->nota1
+                                       ."</td><td>".$rs->nota2."</td><td>".$rs->nota3."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
                                        ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
                                        ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
                             echo "</tr>";
